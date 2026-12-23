@@ -3,16 +3,16 @@
 #root div:has(> [aria-label="Welcome to Firsthand."]){width:100%;max-width:780px;align-self:center}
 #root div:has(> [aria-label="Skip the welcome"]) + div > div:has(> picture){overflow:visible}
 #root div:has(> [aria-label="Skip the welcome"]) + div > div:has(> picture)::after,
-#root div:has(> [data-scrim="bl"]):has(> div > picture img[src*="cover"])::after{
+#root div:not([data-cover="product"]):has(> [data-scrim="bl"]):has(> div > picture img[src*="cover"])::after{
  content:"";position:absolute;width:30%;max-width:230px;aspect-ratio:1;
  right:5%;bottom:0;transform:translateY(27%);pointer-events:none;
  background:center/contain no-repeat url('/art/blush.webp');
  filter:drop-shadow(9px 14px 9px #4a201a42);
 }
-#root div:has(> [data-scrim="bl"]) > div:has(>h1){
+#root div:not([data-cover="product"]):has(> [data-scrim="bl"]) > div:has(>h1){
  background:linear-gradient(30deg,#240e0b99,transparent 60%);
 }
-#root [data-scrim="bl"] + div h1{
+#root :not([data-cover="product"]) > [data-scrim="bl"] + div h1{
  font-size:clamp(48px,6.25vw,88px)!important;line-height:.98!important;
  text-shadow:0 2px 12px #31120845;letter-spacing:-.025em!important
 }
@@ -44,13 +44,13 @@
  @keyframes lift{from{opacity:0;transform:translateY(14px) rotate(-2deg)}}
 }
 @media(max-width:900px){
- #root [data-scrim="bl"] + div h1{font-size:10.4vw!important}
- #root div:has(> [data-scrim="bl"]){margin-bottom:14px}
+ #root :not([data-cover="product"]) > [data-scrim="bl"] + div h1{font-size:10.4vw!important}
+ #root div:not([data-cover="product"]):has(> [data-scrim="bl"]){margin-bottom:14px}
  #root div:has(> [aria-label="Skip the welcome"]) + div > div:has(> picture)::after{width:22%;transform:translateY(12%)}
 }
-#root [data-scrim="bl"] + div h1{font-size:min(5.55vw,70px)!important}
+#root :not([data-cover="product"]) > [data-scrim="bl"] + div h1{font-size:min(5.55vw,70px)!important}
 @media(max-width:899px){
- #root [data-scrim="bl"] + div h1{font-size:min(9.25vw,61px)!important}
+ #root :not([data-cover="product"]) > [data-scrim="bl"] + div h1{font-size:min(9.25vw,61px)!important}
 }
 /* Avoid repeating the compact wordmark where the full navigation is mounted. */
 @media(min-width:900px){#root:has(nav[aria-label="Main"]) div:has(> [aria-label="Saved products"]):has(> h1[aria-label="Firsthand"]){display:none}}
@@ -65,6 +65,20 @@
  #root div:has(>input[aria-label="Search products"]) button[aria-label="Search"]{padding-inline:10px;min-width:52px}
 }
 @media(min-width:700px) and (max-width:999px){
- #root div:has(> [data-scrim="bl"]):has(>div>picture img[src*="cover"]){max-height:55vh;margin-bottom:26px}
- #root [data-scrim="bl"] + div h1{font-size:min(8vw,68px)!important}
+ #root div:not([data-cover="product"]):has(> [data-scrim="bl"]):has(>div>picture img[src*="cover"]){max-height:55vh;margin-bottom:26px}
+ #root :not([data-cover="product"]) > [data-scrim="bl"] + div h1{font-size:min(8vw,68px)!important}
 }
+
+/* Product pages use only the result's own artwork. */
+#root [data-plate="ready"]>div:last-child{border-radius:12px;overflow:hidden;box-shadow:7px 13px 22px #46192024}
+#root [data-cover="product"] h1{color:#fffaf5;text-shadow:0 2px 14px #33181066}
+#root [data-cover="product"] [data-scrim]{background:linear-gradient(25deg,#271008a8,transparent 75%)}
+#root [data-cover="product"]:has([data-plate="empty"]) [data-plate="empty"]{visibility:hidden}
+#root [data-cover="product"] + div{margin-top:clamp(62px,7vw,96px)!important}
+#root [data-cover="product"]:has([data-plate="empty"]) + div{margin-top:28px!important}
+#root [aria-label="Sections"] {border-block:1px solid #98615d55;padding-block:10px}
+#root [aria-label="Sections"] [role="link"]{padding:8px 2px}
+#root [data-cover="product"]{background:radial-gradient(ellipse at 85% 20%,#edd6bd,transparent 54%),linear-gradient(122deg,#44271c,#a97758 45%,#714735 68%,#dfb798)}
+#root [data-cover="product"] picture img{filter:blur(38px);opacity:.28;transform:scale(1.22)}
+#root [data-cover="product"] [data-plate] img{filter:none;opacity:1;transform:none}
+#root [data-cover="product"] h1{letter-spacing:-.035em}
