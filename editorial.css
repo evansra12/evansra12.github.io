@@ -82,3 +82,19 @@
 #root [data-cover="product"] picture img{filter:blur(38px);opacity:.28;transform:scale(1.22)}
 #root [data-cover="product"] [data-plate] img{filter:none;opacity:1;transform:none}
 #root [data-cover="product"] h1{letter-spacing:-.035em}
+.fh-read{display:grid;width:100%;max-width:740px;text-align:left;border-top:1px solid #aa827a66;margin:22px 0 16px;color:var(--fh-btn);font:15px/1.5 Inter_400Regular,sans-serif}
+.fh-read a{padding:19px 0;display:block;color:inherit;text-decoration:none;border-bottom:1px solid #aa827a66}
+.fh-read small{display:block;font:11px/1.45 Manrope_600SemiBold,sans-serif;letter-spacing:.12em;margin-bottom:7px}
+.fh-read p{font:clamp(23px,2vw,30px)/1.22 InstrumentSerif_400Regular,Georgia,serif;margin:12px 0}
+.fh-read span{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.fh-read a:hover small{color:#aa6456}
+.fh-read .fh-film{display:flex;align-items:center;gap:16px}
+.fh-film img{width:40%;max-width:210px;height:auto;border-radius:5px;box-shadow:3px 6px 12px #3c1f171f}
+.fh-source{font-size:13px;margin-top:14px}
+#root [data-reviewbody="video"]{margin-top:0!important}
+#root [data-reviewbody="video"]>:first-child,#root [data-reviewbody="video"]>h1{display:none}
+#root [data-reviewbody="video"] .fh-read{margin-top:0;border:0}
+#root [data-reviewbody="video"] .fh-film:first-of-type,#root [data-reviewbody="video"] .fh-read>a:not(.fh-film)+.fh-film{order:-1;padding-top:0;align-items:flex-end}
+#root [data-reviewbody="video"] .fh-film:first-of-type img,#root [data-reviewbody="video"] .fh-read>a:not(.fh-film)+.fh-film img{margin-top:-15px;position:relative;border:3px solid var(--fh-bg,#fffbf6);width:44%;box-shadow:3px 8px 16px #421e2026}
+#root [data-reviewbody="video"] .fh-film div{font-size:13px}
+#root [data-reviewbody="video"] .fh-film small{font-size:10px;margin-top:14px}
