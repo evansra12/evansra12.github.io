@@ -33,7 +33,7 @@
     }
     shelf = root.querySelector('[aria-label="Browse Skincare"]');
     const box = hero?.getBoundingClientRect();
-    const hide = !box || !shelf || !art.naturalWidth || !box.width ||
+    const hide = hero?.dataset.cover==="product" || !box || !shelf || !art.naturalWidth || !box.width ||
       !hero.querySelector('picture img[src*="cover"]') ||
       root.querySelector('input:focus') || !shelf.getClientRects().length;
     if (!hide) {
